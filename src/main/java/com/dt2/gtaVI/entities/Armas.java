@@ -1,9 +1,6 @@
 package com.dt2.gtaVI.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Armas {
@@ -12,21 +9,22 @@ public class Armas {
     private int id;
     private String nome;
     private String fabricante;
-    private String img;
+    @Column(columnDefinition = "TEXT")
+    private String imagem;
     private String descricao;
 
-    public Armas(int id, String nome, String fabricante, String img, String descricao) {
+    public Armas(int id, String nome, String fabricante, String imagem, String descricao) {
         this.id = id;
         this.nome = nome;
         this.fabricante = fabricante;
-        this.img = img;
+        this.imagem = imagem;
         this.descricao = descricao;
     }
 
-    public Armas(String nome, String fabricante, String img, String descricao) {
+    public Armas(String nome, String fabricante, String imagem, String descricao) {
         this.nome = nome;
         this.fabricante = fabricante;
-        this.img = img;
+        this.imagem = imagem;
         this.descricao = descricao;
     }
 
@@ -59,11 +57,11 @@ public class Armas {
     }
 
     public String getImg() {
-        return img;
+        return imagem;
     }
 
-    public void setImg(String img) {
-        this.img = img;
+    public void setImg(String imagem) {
+        this.imagem = imagem;
     }
 
     public String getDescricao() {

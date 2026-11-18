@@ -19,7 +19,7 @@ public class PersonagemController {
     public String criarPersonagem(@RequestBody Personagem lucas){
         try {
             repository.save(lucas);
-            return "Calvo com sucesso";
+            return "Salvo com sucesso";
         }catch (Exception e){
             return "Dados incorretos";
         }
@@ -29,16 +29,19 @@ public class PersonagemController {
     public List<Personagem> mostrar(){
         return repository.findAll();
     }
+
     //deletar
     @DeleteMapping("/{id}")
     public void deletar(@PathVariable int id){
         repository.deleteById(id);
     }
+
     //buscar por id
     @GetMapping("/{id}")
     public void buscarId(@PathVariable int id){
         repository.findById(id);
     }
+
     //alterar
     @PutMapping("/{id}")
     public void atualizar(@PathVariable int id, @RequestBody Personagem p){
