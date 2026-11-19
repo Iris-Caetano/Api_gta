@@ -2,12 +2,14 @@ package com.dt2.gtaVI.controller;
 
 import com.dt2.gtaVI.entities.Carros;
 import com.dt2.gtaVI.repository.CarroRepository;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("api/veiculos")
+@Tag(name = "Veículos", description = "Gerenciamento de carros e veículos")
 public class CarroController {
 
     private final CarroRepository repository;

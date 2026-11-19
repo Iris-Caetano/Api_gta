@@ -2,6 +2,7 @@ package com.dt2.gtaVI.controller;
 
 import com.dt2.gtaVI.entities.Armas;
 import com.dt2.gtaVI.repository.ArmaRepository;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -9,6 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("api/armas")
+@Tag(name = "Armas", description = "Gerenciamento do arsenal e armamentos")
 public class ArmasController {
 
     private final ArmaRepository armasRepository;

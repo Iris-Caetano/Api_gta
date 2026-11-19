@@ -3,12 +3,14 @@ package com.dt2.gtaVI.controller;
 
 import com.dt2.gtaVI.entities.Missoes;
 import com.dt2.gtaVI.repository.MisaoRepository;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("api/missoes")
+@Tag(name = "Missões", description = "Gerenciamento de missões e objetivos")
 public class MissoesController {
 
     private final MisaoRepository repository;
