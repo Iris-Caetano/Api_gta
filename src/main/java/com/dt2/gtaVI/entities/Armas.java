@@ -13,7 +13,7 @@ public class Armas {
     private String nome;
     @NotBlank
     private String fabricante;
-    @URL
+    @URL(message = "A imagem deve ser uma URL válida")
     @Column(columnDefinition = "TEXT")
     private String imagem;
     @NotBlank

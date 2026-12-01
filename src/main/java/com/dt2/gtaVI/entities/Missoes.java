@@ -13,7 +13,7 @@ public class Missoes {
     private String nome;
     @NotBlank
     private String local;
-    @URL
+    @URL(message = "A imagem deve ser uma URL válida")
     @NotBlank
     private String imagem;
     @Column(columnDefinition = "TEXT")

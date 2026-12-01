@@ -13,7 +13,7 @@ public class Carros {
     private String nome;
     @NotBlank
     private String marca;
-    @URL
+    @URL(message = "A imagem deve ser uma URL válida")
     @Column(columnDefinition = "TEXT")
     private String imagem;
     @NotBlank
