@@ -3,6 +3,7 @@ package com.dt2.gtaVI.controller;
 import com.dt2.gtaVI.entities.Carros;
 import com.dt2.gtaVI.repository.CarroRepository;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,7 +19,7 @@ public class CarroController {
     }
 
     @PostMapping
-    public String criarCarro(@RequestBody Carros carros) {
+    public String criarCarro(@Valid @RequestBody Carros carros) {
         try {
             repository.save(carros);
             return "Carro criado com sucesso";
@@ -43,7 +44,7 @@ public class CarroController {
     }
 
     @PutMapping("/{id}")
-    public void atualizarCarro(@PathVariable int id, @RequestBody Carros c) {
+    public void atualizarCarro(@Valid @PathVariable int id, @RequestBody Carros c) {
 
         Carros carros = repository.getReferenceById(id);
         carros.setNome(c.getNome());

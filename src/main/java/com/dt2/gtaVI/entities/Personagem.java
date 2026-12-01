@@ -1,6 +1,8 @@
 package com.dt2.gtaVI.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import org.hibernate.validator.constraints.URL;
 
 @Entity //utilizado para criar uma tabela no mysql
 public class Personagem {
@@ -8,10 +10,14 @@ public class Personagem {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY) //faz ele criar o id automaticamente
     private int id;
     private String nome;
+    @NotBlank
     private String apelido;
+    @NotBlank
     private String categoria;
+    @URL
     @Column(columnDefinition = "TEXT")
     private String imagem;
+    @NotBlank
     private String descricao;
 
     public Personagem(String descricao, String imagem, String categoria, String apelido, String nome, int id) {

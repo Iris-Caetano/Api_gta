@@ -4,6 +4,7 @@ package com.dt2.gtaVI.controller;
 import com.dt2.gtaVI.entities.Missoes;
 import com.dt2.gtaVI.repository.MisaoRepository;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,7 +21,7 @@ public class MissoesController {
     }
 
     @PostMapping
-    public String criarMissoe(@RequestBody Missoes missoes){
+    public String criarMissoe(@Valid @RequestBody Missoes missoes){
         try {
             repository.save(missoes);
             return "Criado com sucesso";
@@ -45,7 +46,7 @@ public class MissoesController {
     }
 
     @PutMapping("/{id}")
-    public void atualizarMissoe(@PathVariable int id, @RequestBody Missoes m){
+    public void atualizarMissoe(@Valid @PathVariable int id, @RequestBody Missoes m){
 
         Missoes missoes = repository.getReferenceById(id);
         missoes.setNome(m.getNome());

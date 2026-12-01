@@ -3,6 +3,7 @@ package com.dt2.gtaVI.controller;
 import com.dt2.gtaVI.entities.Armas;
 import com.dt2.gtaVI.repository.ArmaRepository;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,7 +21,7 @@ public class ArmasController {
     }
 
     @PostMapping
-    public String criarArmas(@RequestBody Armas armas){
+    public String criarArmas(@Valid @RequestBody Armas armas){
         try {
             armasRepository.save(armas);
             return "Arma criada com sucesso";
@@ -45,7 +46,7 @@ public class ArmasController {
     }
 
     @PutMapping("/{id}")
-    public void atualizarArmas(@PathVariable int id, @RequestBody Armas a){
+    public void atualizarArmas(@Valid @PathVariable int id, @RequestBody Armas a){
 
         Armas arma = armasRepository.getReferenceById(id);
         arma.setNome(a.getNome());

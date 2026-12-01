@@ -3,6 +3,7 @@ package com.dt2.gtaVI.controller;
 import com.dt2.gtaVI.entities.Personagem;
 import com.dt2.gtaVI.repository.PersonagemRepository;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,7 +19,7 @@ public class PersonagemController {
     }
 
     @PostMapping
-    public String criarPersonagem(@RequestBody Personagem lucas){
+    public String criarPersonagem(@Valid @RequestBody Personagem lucas){
         try {
             repository.save(lucas);
             return "Salvo com sucesso";
@@ -46,7 +47,7 @@ public class PersonagemController {
 
     //alterar
     @PutMapping("/{id}")
-    public void atualizar(@PathVariable int id, @RequestBody Personagem p){
+    public void atualizar(@Valid @PathVariable int id, @RequestBody Personagem p){
 
         Personagem personagem = repository.getReferenceById(id);
         personagem.setNome(p.getNome());

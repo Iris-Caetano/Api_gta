@@ -1,16 +1,22 @@
 package com.dt2.gtaVI.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import org.hibernate.validator.constraints.URL;
 
 @Entity
 public class Armas {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+    @NotBlank
     private String nome;
+    @NotBlank
     private String fabricante;
+    @URL
     @Column(columnDefinition = "TEXT")
     private String imagem;
+    @NotBlank
     private String descricao;
 
     public Armas(int id, String nome, String fabricante, String imagem, String descricao) {
